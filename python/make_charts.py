@@ -76,7 +76,7 @@ def chart_funnel_overall(df: pd.DataFrame) -> None:
             connector=dict(line=dict(color=GRID)),
         )
     )
-    style(fig, "Overall funnel (sessions reaching each step, strict definition)")
+    style(fig, "Session funnel (strict: step and all earlier steps in the same session)")
     save(fig, "funnel_overall")
 
 
@@ -122,7 +122,7 @@ def chart_cohort_heatmap(df: pd.DataFrame) -> None:
             hovertemplate="Cohort %{y}<br>%{x}: %{z:.2%}<extra></extra>",
         )
     )
-    fig.update_yaxes(autorange="reversed", title="Cohort (first-visit week)")
+    fig.update_yaxes(autorange="reversed", type="category", title="Cohort (first-visit week)")
     fig.update_xaxes(title="Weeks since first visit (W0 = 100%, colour scale capped to show W1+)")
     style(fig, "Weekly cohort retention", height=520)
     save(fig, "cohort_retention")
@@ -141,21 +141,27 @@ def chart_second_purchase(df: pd.DataFrame) -> None:
     )
     fig.update_yaxes(title="Repeat buyers")
     fig.update_xaxes(title="Time from first to second purchase")
-    style(fig, "Time to second purchase (users with at least two purchases)")
+    style(fig, "Time to second purchase (second purchase in a later session)")
     save(fig, "time_to_second_purchase")
 
 
 def chart_products(df: pd.DataFrame) -> None:
     flagged = df[df["high_interest_low_conversion"]]
-    rest = df[~df["high_interest_low_conversion"]]
+    high = df[df["high_interest"] & ~df["high_interest_low_conversion"]]
+    rest = df[~df["high_interest"]]
     fig = go.Figure()
-    for sub, name, color in [(rest, "Other items", GREY), (flagged, "High interest, low conversion", ORANGE)]:
+    groups = [
+        (rest, "Other items", GREY),
+        (high, "High interest (top 25% by views)", BLUE),
+        (flagged, "High interest, low conversion (watch-list)", ORANGE),
+    ]
+    for sub, name, color in groups:
         fig.add_scatter(
             x=sub["view_sessions"],
             y=sub["view_to_purchase_rate"],
             mode="markers",
             name=name,
-            marker=dict(color=color, size=10, line=dict(color="white", width=1.5)),
+            marker=dict(color=color, size=9, line=dict(color="white", width=1.5)),
             text=sub["item_name"],
             hovertemplate="%{text}<br>%{x} view sessions<br>%{y:.2%} view-to-purchase<extra></extra>",
         )
@@ -163,6 +169,45 @@ def chart_products(df: pd.DataFrame) -> None:
     fig.update_yaxes(tickformat=".1%", title="Viewed and bought in same session")
     style(fig, "Product interest vs conversion (items with 100+ view sessions)")
     save(fig, "product_interest_vs_conversion")
+
+
+def chart_funnel_users(df: pd.DataFrame) -> None:
+    row = df[df["dimension"] == "overall"].iloc[0]
+    labels = ["Users"] + STEP_LABELS
+    values = [row["users"]] + [row[s] for s in STEPS]
+    fig = go.Figure(
+        go.Funnel(
+            y=labels,
+            x=values,
+            textinfo="value+percent previous",
+            marker=dict(color=BLUE),
+            connector=dict(line=dict(color=GRID)),
+        )
+    )
+    style(fig, "User funnel across sessions (ordered steps)")
+    save(fig, "funnel_users")
+
+
+def chart_step_lift(df: pd.DataFrame) -> None:
+    df = df.sort_values("step_no")
+    fig = go.Figure(
+        go.Bar(
+            y=df["transition"],
+            x=df["extra_revenue_per_pp_per_month_usd"],
+            orientation="h",
+            marker_color=BLUE,
+            text=[
+                f"${v:,.0f}  (step rate {r:.0%})"
+                for v, r in zip(df["extra_revenue_per_pp_per_month_usd"], df["step_rate"])
+            ],
+            textposition="outside",
+        )
+    )
+    fig.update_yaxes(autorange="reversed")
+    fig.update_xaxes(title="Extra revenue per month (USD) for +1 percentage point at this step", tickprefix="$")
+    fig.update_xaxes(range=[0, df["extra_revenue_per_pp_per_month_usd"].max() * 1.45])
+    style(fig, "What one more point of conversion is worth, by funnel step")
+    save(fig, "opportunity_step_lift")
 
 
 def chart_opportunity_by_step(df: pd.DataFrame) -> None:
@@ -179,7 +224,8 @@ def chart_opportunity_by_step(df: pd.DataFrame) -> None:
     )
     fig.update_yaxes(autorange="reversed")
     fig.update_xaxes(title="Extra revenue per month (USD) if mobile matched desktop at this step only", tickprefix="$")
-    style(fig, "Opportunity by funnel step: mobile at desktop conversion")
+    fig.update_xaxes(range=[0, max(df["incremental_revenue_per_month_usd"].max(), 1) * 1.3])
+    style(fig, "Hypothesis test: mobile at desktop conversion, by step")
     save(fig, "opportunity_by_step")
 
 
@@ -203,7 +249,7 @@ def chart_opportunity_monthly(df: pd.DataFrame) -> None:
     )
     fig.update_layout(barmode="group", bargap=0.35)
     fig.update_yaxes(title="Extra revenue (USD)", tickprefix="$")
-    style(fig, "Mobile checkout conversion at desktop level: extra revenue per month")
+    style(fig, "Hypothesis test: mobile checkout at desktop conversion, extra revenue")
     save(fig, "opportunity_mobile_checkout")
 
 
@@ -212,6 +258,14 @@ def main() -> None:
     if funnel is not None:
         chart_funnel_overall(funnel)
         chart_funnel_by_device(funnel)
+
+    users = load("rpt_funnel_users")
+    if users is not None:
+        chart_funnel_users(users)
+
+    lift = load("rpt_opportunity_step_lift")
+    if lift is not None:
+        chart_step_lift(lift)
 
     cohort = load("rpt_cohort_retention")
     if cohort is not None:
