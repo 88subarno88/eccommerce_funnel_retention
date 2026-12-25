@@ -7,7 +7,7 @@ Usage
 
 What it does
   1. Creates the `ecom_funnel` dataset (US location, as the public sample is in US).
-  2. Runs sql/01 ... sql/11, then sql/99, in filename order.
+  2. Runs sql/01 ... sql/12, then sql/99, in filename order.
   3. Prints the validation checks (sql/99).
   4. Exports every rpt_* table to outputs/data/<table>.csv.
 
@@ -32,6 +32,7 @@ VALIDATION_FILE = "99_validation_checks.sql"
 REPORT_TABLES = [
     "rpt_funnel",
     "rpt_funnel_users",
+    "rpt_funnel_long",
     "rpt_cohort_retention",
     "rpt_time_to_second_purchase",
     "rpt_repeat_purchase_summary",

@@ -1,0 +1,145 @@
+funnel_level,dimension,segment,step_no,step_name,entities,conv_from_previous,conv_from_start
+session,country,Canada,1,1 Entry,26461,,1.0
+session,country,Canada,2,2 View item,5799,0.21915271531688144,0.21915271531688144
+session,country,Canada,3,3 Add to cart,1175,0.2026211415761338,0.04440497335701599
+session,country,Canada,4,4 Begin checkout,485,0.4127659574468085,0.018328861343108727
+session,country,Canada,5,5 Add payment info,316,0.6515463917525773,0.011942103473035788
+session,country,Canada,6,6 Purchase,232,0.7341772151898734,0.008767620271342732
+session,country,China,1,1 Entry,6176,,1.0
+session,country,China,2,2 View item,1331,0.21551165803108807,0.21551165803108807
+session,country,China,3,3 Add to cart,277,0.20811419984973703,0.04485103626943005
+session,country,China,4,4 Begin checkout,104,0.37545126353790614,0.01683937823834197
+session,country,China,5,5 Add payment info,59,0.5673076923076923,0.009553108808290155
+session,country,China,6,6 Purchase,47,0.7966101694915254,0.007610103626943005
+session,country,France,1,1 Entry,7064,,1.0
+session,country,France,2,2 View item,1489,0.21078708946772368,0.21078708946772368
+session,country,France,3,3 Add to cart,291,0.19543317662860982,0.04119479048697622
+session,country,France,4,4 Begin checkout,109,0.3745704467353952,0.01543035107587769
+session,country,France,5,5 Add payment info,76,0.6972477064220184,0.010758776896942242
+session,country,France,6,6 Purchase,60,0.7894736842105263,0.008493771234428085
+session,country,Germany,1,1 Entry,6312,,1.0
+session,country,Germany,2,2 View item,1240,0.1964512040557668,0.1964512040557668
+session,country,Germany,3,3 Add to cart,233,0.1879032258064516,0.03691381495564005
+session,country,Germany,4,4 Begin checkout,95,0.40772532188841204,0.015050697084917616
+session,country,Germany,5,5 Add payment info,67,0.7052631578947368,0.010614702154626109
+session,country,Germany,6,6 Purchase,47,0.7014925373134329,0.007446134347275032
+session,country,India,1,1 Entry,33309,,1.0
+session,country,India,2,2 View item,7228,0.21699840883845206,0.21699840883845206
+session,country,India,3,3 Add to cart,1378,0.1906474820143885,0.04137020024617971
+session,country,India,4,4 Begin checkout,519,0.37663280116110304,0.01558137440331442
+session,country,India,5,5 Add payment info,346,0.6666666666666666,0.010387582935542946
+session,country,India,6,6 Purchase,259,0.7485549132947977,0.00777567624365787
+session,country,Italy,1,1 Entry,4932,,1.0
+session,country,Italy,2,2 View item,1101,0.2232360097323601,0.2232360097323601
+session,country,Italy,3,3 Add to cart,209,0.18982742960944596,0.04237631792376318
+session,country,Italy,4,4 Begin checkout,83,0.39712918660287083,0.016828872668288728
+session,country,Italy,5,5 Add payment info,42,0.5060240963855421,0.00851581508515815
+session,country,Italy,6,6 Purchase,32,0.7619047619047619,0.006488240064882401
+session,country,Other,1,1 Entry,91377,,1.0
+session,country,Other,2,2 View item,19578,0.21425522833973537,0.21425522833973537
+session,country,Other,3,3 Add to cart,3808,0.19450403514148534,0.04167350646223886
+session,country,Other,4,4 Begin checkout,1483,0.3894432773109244,0.016229466933692285
+session,country,Other,5,5 Add payment info,994,0.6702629804450438,0.010878010878010878
+session,country,Other,6,6 Purchase,700,0.704225352112676,0.007660571040852731
+session,country,Spain,1,1 Entry,6591,,1.0
+session,country,Spain,2,2 View item,1383,0.20983158852981337,0.20983158852981337
+session,country,Spain,3,3 Add to cart,282,0.2039045553145336,0.04278561675011379
+session,country,Spain,4,4 Begin checkout,122,0.4326241134751773,0.018510089516006675
+session,country,Spain,5,5 Add payment info,79,0.6475409836065574,0.011986041571840389
+session,country,Spain,6,6 Purchase,63,0.7974683544303798,0.009558488848429678
+session,country,Taiwan,1,1 Entry,5976,,1.0
+session,country,Taiwan,2,2 View item,1297,0.21703480589022758,0.21703480589022758
+session,country,Taiwan,3,3 Add to cart,256,0.19737856592135697,0.0428380187416332
+session,country,Taiwan,4,4 Begin checkout,97,0.37890625,0.016231593038821955
+session,country,Taiwan,5,5 Add payment info,66,0.6804123711340206,0.01104417670682731
+session,country,Taiwan,6,6 Purchase,46,0.696969696969697,0.007697456492637216
+session,country,United Kingdom,1,1 Entry,11193,,1.0
+session,country,United Kingdom,2,2 View item,2390,0.2135263110872867,0.2135263110872867
+session,country,United Kingdom,3,3 Add to cart,463,0.19372384937238493,0.041365138926114535
+session,country,United Kingdom,4,4 Begin checkout,183,0.3952483801295896,0.016349504154382202
+session,country,United Kingdom,5,5 Add payment info,115,0.6284153005464481,0.010274278566961495
+session,country,United Kingdom,6,6 Purchase,91,0.7913043478260869,0.008130081300813009
+session,country,United States,1,1 Entry,156210,,1.0
+session,country,United States,2,2 View item,33699,0.21572882657960438,0.21572882657960438
+session,country,United States,3,3 Add to cart,6718,0.19935309653105435,0.04300620958965495
+session,country,United States,4,4 Begin checkout,2670,0.39743971420065494,0.01709237564816593
+session,country,United States,5,5 Add payment info,1693,0.6340823970037454,0.010837974521477499
+session,country,United States,6,6 Purchase,1266,0.7477849970466627,0.008104474745534856
+session,device,desktop,1,1 Entry,206322,,1.0
+session,device,desktop,2,2 View item,44543,0.21589069512703443,0.21589069512703443
+session,device,desktop,3,3 Add to cart,8731,0.1960128415239207,0.04231734861042448
+session,device,desktop,4,4 Begin checkout,3418,0.391478639331119,0.016566338054109595
+session,device,desktop,5,5 Add payment info,2191,0.6410181392627268,0.010619323193842635
+session,device,desktop,6,6 Purchase,1603,0.731629392971246,0.00776940898207656
+session,device,mobile,1,1 Entry,141372,,1.0
+session,device,mobile,2,2 View item,30303,0.214349376114082,0.214349376114082
+session,device,mobile,3,3 Add to cart,6039,0.1992871992871993,0.042717086834733894
+session,device,mobile,4,4 Begin checkout,2403,0.3979135618479881,0.016997708174178762
+session,device,mobile,5,5 Add payment info,1575,0.6554307116104869,0.011140819964349376
+session,device,mobile,6,6 Purchase,1179,0.7485714285714286,0.008339699516170104
+session,device,tablet,1,1 Entry,7907,,1.0
+session,device,tablet,2,2 View item,1689,0.2136081952700139,0.2136081952700139
+session,device,tablet,3,3 Add to cart,320,0.18946121965660154,0.04047046920450234
+session,device,tablet,4,4 Begin checkout,129,0.403125,0.016314657898065004
+session,device,tablet,5,5 Add payment info,87,0.6744186046511628,0.011002908814974073
+session,device,tablet,6,6 Purchase,61,0.7011494252873564,0.007714683192108258
+session,overall,all,1,1 Entry,355601,,1.0
+session,overall,all,2,2 View item,76535,0.21522717877621267,0.21522717877621267
+session,overall,all,3,3 Add to cart,15090,0.19716469589076893,0.042435201250840125
+session,overall,all,4,4 Begin checkout,5950,0.39430086149768057,0.016732236411033715
+session,overall,all,5,5 Add payment info,3853,0.647563025210084,0.010835177628859312
+session,overall,all,6,6 Purchase,2843,0.7378665974565274,0.007994915649843504
+session,traffic_source,(data deleted),1,1 Entry,21274,,1.0
+session,traffic_source,(data deleted),2,2 View item,5529,0.2598947071542728,0.2598947071542728
+session,traffic_source,(data deleted),3,3 Add to cart,1418,0.2564659070356303,0.0666541318040801
+session,traffic_source,(data deleted),4,4 Begin checkout,641,0.4520451339915374,0.03013067594246498
+session,traffic_source,(data deleted),5,5 Add payment info,517,0.8065522620904836,0.024301964839710446
+session,traffic_source,(data deleted),6,6 Purchase,380,0.7350096711798839,0.017862179185860676
+session,traffic_source,(direct),1,1 Entry,82495,,1.0
+session,traffic_source,(direct),2,2 View item,17566,0.2129341172192254,0.2129341172192254
+session,traffic_source,(direct),3,3 Add to cart,3496,0.19902083570533985,0.04237832595914904
+session,traffic_source,(direct),4,4 Begin checkout,1379,0.3944508009153318,0.016716164616037334
+session,traffic_source,(direct),5,5 Add payment info,868,0.6294416243654822,0.010521849809079338
+session,traffic_source,(direct),6,6 Purchase,642,0.7396313364055299,0.007782289835747621
+session,traffic_source,<Other>,1,1 Entry,96447,,1.0
+session,traffic_source,<Other>,2,2 View item,20144,0.20886082511638515,0.20886082511638515
+session,traffic_source,<Other>,3,3 Add to cart,3846,0.19092533756949961,0.03987682354039006
+session,traffic_source,<Other>,4,4 Begin checkout,1468,0.38169526781071245,0.015220794840689705
+session,traffic_source,<Other>,5,5 Add payment info,876,0.5967302452316077,0.009082708637904755
+session,traffic_source,<Other>,6,6 Purchase,645,0.7363013698630136,0.006687610812155899
+session,traffic_source,google,1,1 Entry,127225,,1.0
+session,traffic_source,google,2,2 View item,26742,0.21019453723717824,0.21019453723717824
+session,traffic_source,google,3,3 Add to cart,4888,0.18278363622765686,0.03842012183140106
+session,traffic_source,google,4,4 Begin checkout,1855,0.37950081833060556,0.014580467675378267
+session,traffic_source,google,5,5 Add payment info,1142,0.615633423180593,0.008976223226567106
+session,traffic_source,google,6,6 Purchase,831,0.7276707530647986,0.006531735114953822
+session,traffic_source,shop.googlemerchandisestore.com,1,1 Entry,28160,,1.0
+session,traffic_source,shop.googlemerchandisestore.com,2,2 View item,6554,0.23274147727272726,0.23274147727272726
+session,traffic_source,shop.googlemerchandisestore.com,3,3 Add to cart,1442,0.22001830942935613,0.051207386363636365
+session,traffic_source,shop.googlemerchandisestore.com,4,4 Begin checkout,607,0.4209431345353675,0.02155539772727273
+session,traffic_source,shop.googlemerchandisestore.com,5,5 Add payment info,450,0.7413509060955519,0.015980113636363636
+session,traffic_source,shop.googlemerchandisestore.com,6,6 Purchase,345,0.7666666666666667,0.012251420454545454
+user,device,desktop,1,1 Entry,156905,,1.0
+user,device,desktop,2,2 View item,35697,0.22750709027755647,0.22750709027755647
+user,device,desktop,3,3 Add to cart,7261,0.20340644872118105,0.0462764092922469
+user,device,desktop,4,4 Begin checkout,2910,0.40077124363035393,0.018546254102801057
+user,device,desktop,5,5 Add payment info,2065,0.7096219931271478,0.013160829801472228
+user,device,desktop,6,6 Purchase,1625,0.7869249394673123,0.010356585194863134
+user,device,mobile,1,1 Entry,107175,,1.0
+user,device,mobile,2,2 View item,24160,0.22542570562164685,0.22542570562164685
+user,device,mobile,3,3 Add to cart,5007,0.2072433774834437,0.046717984604618616
+user,device,mobile,4,4 Begin checkout,2018,0.4030357499500699,0.018829017961278283
+user,device,mobile,5,5 Add payment info,1425,0.7061446977205154,0.013296011196641007
+user,device,mobile,6,6 Purchase,1158,0.8126315789473684,0.01080475857242827
+user,device,tablet,1,1 Entry,6074,,1.0
+user,device,tablet,2,2 View item,1395,0.22966743496871914,0.22966743496871914
+user,device,tablet,3,3 Add to cart,270,0.1935483870967742,0.04445176160684886
+user,device,tablet,4,4 Begin checkout,106,0.3925925925925926,0.017451432334540665
+user,device,tablet,5,5 Add payment info,78,0.7358490566037735,0.012841620019756339
+user,device,tablet,6,6 Purchase,64,0.8205128205128205,0.010536713862364174
+user,overall,all,1,1 Entry,270154,,1.0
+user,overall,all,2,2 View item,61252,0.22672993921985238,0.22672993921985238
+user,overall,all,3,3 Add to cart,12538,0.20469535688630575,0.046410565825418096
+user,overall,all,4,4 Begin checkout,5034,0.4014994416972404,0.01863381626775839
+user,overall,all,5,5 Add payment info,3568,0.7087802940007946,0.01320728177261858
+user,overall,all,6,6 Purchase,2847,0.7979260089686099,0.010538433634149412
