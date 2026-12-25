@@ -1,5 +1,5 @@
 -- =============================================================================
--- 11_validation_checks.sql
+-- 99_validation_checks.sql
 -- Sanity checks. Run after the build steps and before trusting any number.
 --
 -- status values
@@ -72,6 +72,32 @@ WITH checks AS (
          0, 'EXACT'
 
   UNION ALL
+  -- The ordered user funnel must never increase either.
+  SELECT 'user funnel steps that increase (must be 0)',
+         (SELECT COUNT(*) FROM ecom_funnel.rpt_funnel_users
+           WHERE view_item > users
+              OR add_to_cart > view_item
+              OR begin_checkout > add_to_cart
+              OR add_payment_info > begin_checkout
+              OR purchase > add_payment_info),
+         0, 'EXACT'
+
+  UNION ALL
+  -- Device rows of the user funnel add up to the overall row.
+  SELECT 'user funnel: sum of device users = overall users',
+         (SELECT SUM(users) FROM ecom_funnel.rpt_funnel_users WHERE dimension = 'device'),
+         (SELECT users FROM ecom_funnel.rpt_funnel_users WHERE dimension = 'overall'),
+         'EXACT'
+
+  UNION ALL
+  -- Every second purchase is in a later session than the first, so the gap
+  -- must be at least the 30-minute session timeout (0.0208 days).
+  SELECT 'repeat purchases closer than 30 min (must be 0)',
+         (SELECT COUNTIF(p25_days_to_second < 30 / 1440)
+            FROM ecom_funnel.rpt_repeat_purchase_summary),
+         0, 'EXACT'
+
+  UNION ALL
   -- ---- INFO rows: context to look at, not to pass/fail ---------------------
   SELECT 'info: sessions built by our 30-min rule',
          (SELECT COUNT(*) FROM ecom_funnel.sessions), NULL, 'INFO'
@@ -90,6 +116,34 @@ WITH checks AS (
   -- Open-funnel anomalies: a later step fired without an earlier one.
   SELECT 'info: sessions with purchase but no begin_checkout',
          (SELECT COUNTIF(has_purchase AND NOT has_begin_checkout) FROM ecom_funnel.sessions),
+         NULL, 'INFO'
+
+  UNION ALL
+  -- How many buyers the strict SESSION funnel misses vs the ordered USER funnel.
+  SELECT 'info: users with any purchase',
+         (SELECT open_purchase FROM ecom_funnel.rpt_funnel_users WHERE dimension = 'overall'),
+         NULL, 'INFO'
+
+  UNION ALL
+  SELECT 'info: users reaching purchase in the ordered user funnel',
+         (SELECT purchase FROM ecom_funnel.rpt_funnel_users WHERE dimension = 'overall'),
+         NULL, 'INFO'
+
+  UNION ALL
+  -- Tracking gap: buyers who never fired add_to_cart at all (yet bought).
+  -- These buyers fall out of every funnel that requires add_to_cart.
+  SELECT 'info: buyers with no add_to_cart event ever',
+         (SELECT COUNT(*) FROM (
+            SELECT user_pseudo_id
+              FROM ecom_funnel.events_flat
+             GROUP BY user_pseudo_id
+            HAVING LOGICAL_OR(event_name = 'purchase')
+               AND NOT LOGICAL_OR(event_name = 'add_to_cart'))),
+         NULL, 'INFO'
+
+  UNION ALL
+  SELECT 'info: purchased products matched to a viewed product name',
+         (SELECT COUNTIF(purchase_sessions > 0) FROM ecom_funnel.rpt_product_performance),
          NULL, 'INFO'
 
   UNION ALL

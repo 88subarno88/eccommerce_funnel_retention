@@ -7,8 +7,8 @@ Usage
 
 What it does
   1. Creates the `ecom_funnel` dataset (US location, as the public sample is in US).
-  2. Runs sql/01 ... sql/11 in filename order.
-  3. Prints the validation checks (sql/11).
+  2. Runs sql/01 ... sql/11, then sql/99, in filename order.
+  3. Prints the validation checks (sql/99).
   4. Exports every rpt_* table to outputs/data/<table>.csv.
 
 Authentication: run `gcloud auth application-default login` first (or set
@@ -27,16 +27,18 @@ OUT_DIR = ROOT / "outputs" / "data"
 
 DATASET = "ecom_funnel"
 LOCATION = "US"
-VALIDATION_FILE = "11_validation_checks.sql"
+VALIDATION_FILE = "99_validation_checks.sql"
 
 REPORT_TABLES = [
     "rpt_funnel",
+    "rpt_funnel_users",
     "rpt_cohort_retention",
     "rpt_time_to_second_purchase",
     "rpt_repeat_purchase_summary",
     "rpt_product_performance",
     "rpt_opportunity_mobile_checkout",
     "rpt_opportunity_by_step",
+    "rpt_opportunity_step_lift",
     "rpt_session_timeout_sensitivity",
 ]
 
