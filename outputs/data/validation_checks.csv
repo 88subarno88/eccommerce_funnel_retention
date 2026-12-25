@@ -1,0 +1,20 @@
+check_name,observed,expected,status
+info: purchased products matched to a viewed product name,367.0,,INFO
+repeat purchases closer than 30 min (must be 0),0.0,0,PASS
+info: purchase events with no usable transaction id,906.0,,INFO
+info: users reaching purchase in the ordered user funnel,2847.0,,INFO
+info: sessions built by our 30-min rule,355601.0,,INFO
+strict funnel steps that increase (must be 0),0.0,0,PASS
+info: sessions with add_to_cart but no view_item,16.0,,INFO
+info: users with any purchase,4408.0,,INFO
+cohort cells with week-0 retention != 100% (must be 0),0.0,0,PASS
+"revenue difference: sessions minus events, USD (must be 0)",0.0,0,PASS
+user funnel: sum of device users = overall users,270154.0,270154,PASS
+sum(sessions.n_events) = events_flat rows,4295249.0,4295249,PASS
+user funnel steps that increase (must be 0),0.0,0,PASS
+info: sessions with purchase but no begin_checkout,3.0,,INFO
+duplicate transaction ids remaining (must be 0),0.0,0,PASS
+events_flat rows = events_sessionized rows,4295249.0,4295249,PASS
+info: buyers with no add_to_cart event ever,1502.0,,INFO
+events inside a session with gap > 30 min (must be 0),0.0,0,PASS
+"info: distinct (user, ga_session_id) pairs in raw data",360129.0,,INFO

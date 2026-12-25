@@ -20,14 +20,15 @@ event-level GA4 export from the Google Merchandise Store, 2020-11-01 to
 | 01 | [`sql/01_events_flat.sql`](sql/01_events_flat.sql) | Flattens nested `event_params` / `items`, de-duplicates purchases |
 | 02 | [`sql/02_sessionize.sql`](sql/02_sessionize.sql) | Sessionization in pure SQL: `LAG()` gap, new session if > 30 min, running `SUM() OVER` |
 | 03 | [`sql/03_sessions.sql`](sql/03_sessions.sql) | One row per session with open and strict funnel flags, revenue |
-| 04 | [`sql/04_funnel.sql`](sql/04_funnel.sql) | Funnel and conversion %, overall and by device / traffic source / country |
+| 04 | [`sql/04_funnel.sql`](sql/04_funnel.sql) | Session funnel by device / traffic source / country, plus an ordered user-level funnel across sessions |
 | 05 | [`sql/05_cohort_retention.sql`](sql/05_cohort_retention.sql) | Weekly cohort retention matrix |
-| 06 | [`sql/06_repeat_purchase.sql`](sql/06_repeat_purchase.sql) | Time to second purchase (ranked self-join) |
+| 06 | [`sql/06_repeat_purchase.sql`](sql/06_repeat_purchase.sql) | Time to second purchase, in a later session (ranked self-join) |
 | 07 | [`sql/07_product_performance.sql`](sql/07_product_performance.sql) | Views vs purchase rate per item, "high interest, low conversion" flag |
-| 08 | [`sql/08_opportunity_mobile_checkout.sql`](sql/08_opportunity_mobile_checkout.sql) | "If mobile checkout converted like desktop, revenue would rise by $X/month" |
-| 09 | [`sql/09_opportunity_by_step.sql`](sql/09_opportunity_by_step.sql) | Same sizing for every funnel step, to rank what to fix first |
+| 08 | [`sql/08_opportunity_mobile_checkout.sql`](sql/08_opportunity_mobile_checkout.sql) | Hypothesis test: "if mobile checkout converted like desktop, revenue would rise by $X/month" |
+| 09 | [`sql/09_opportunity_by_step.sql`](sql/09_opportunity_by_step.sql) | Same mobile-vs-desktop test for every funnel step |
 | 10 | [`sql/10_session_timeout_sensitivity.sql`](sql/10_session_timeout_sensitivity.sql) | How much the 30-minute definition matters |
-| 11 | [`sql/11_validation_checks.sql`](sql/11_validation_checks.sql) | Reconciliation and sanity checks (PASS / FAIL / INFO) |
+| 11 | [`sql/11_opportunity_step_lift.sql`](sql/11_opportunity_step_lift.sql) | $ per month of +1 percentage point at each funnel step |
+| 99 | [`sql/99_validation_checks.sql`](sql/99_validation_checks.sql) | Reconciliation and sanity checks (PASS / FAIL / INFO) |
 | | [`python/run_pipeline.py`](python/run_pipeline.py) | Runs 01-11 in BigQuery and exports the report tables to CSV |
 | | [`python/make_charts.py`](python/make_charts.py) | Builds the plotly charts from those CSVs |
 | | [`memo.md`](memo.md) | Findings and recommendations with $ sizing |
@@ -50,6 +51,10 @@ self-join.
   - **Open** (`has_*`): the session fired the event at all. A step can have more
     sessions than the one before it when users skip steps (for example adding to
     cart from a list page). Both counts are reported side by side in `rpt_funnel`.
+  - **User-level, ordered** (`rpt_funnel_users`): follows each user across all
+    sessions; a step counts only if it happens at or after the user first reached
+    the previous step. This catches buyers who add to cart in one visit and check
+    out in a later one, so it is the headline funnel.
 - **Dates** come from the export's `event_date`; **ordering and gaps** use the
   UTC `event_timestamp`.
 - **Traffic source** is GA4's user-level first-touch acquisition source, not a
@@ -59,6 +64,11 @@ self-join.
   2020-11-01 to 2021-01-30 are used.
 - **Revenue** is `ecommerce.purchase_revenue_in_usd` on `purchase` events, with
   duplicate transaction ids removed.
+- **Repeat purchase**: purchase events in one session are one purchase occasion,
+  so a second purchase is always in a later session (split orders minutes apart
+  are not counted as a customer coming back).
+- **Products** are keyed on `item_name`: this sample uses SKU-style `item_id`s on
+  view/cart events but numeric ids on purchase events, so ids never match.
 
 ## Known limitations
 
@@ -70,12 +80,16 @@ self-join.
   an upper bound to validate with an A/B test, not a forecast.
 - Identifiers in the sample are obfuscated, and some fields are masked as
   `<Other>`.
+- 34% of buyers never fire `add_to_cart`, so any rate into or out of the cart
+  step is affected by a tracking gap (reported in the validation output).
+- View and cart events often carry many items (median 12), so item-level rates
+  are relative signals between items rather than exact rates.
 
 ## Run it
 
 1. Open the [BigQuery sandbox](https://cloud.google.com/bigquery/docs/sandbox)
    and note your project id.
-2. Either paste the files in `sql/` into the console **in order (01 → 11)**, or
+2. Either paste the files in `sql/` into the console **in filename order (01 → 11, then 99)**, or
    run them from Python:
 
    ```bash
@@ -99,5 +113,25 @@ pipeline to rebuild them.
 
 ## Results
 
-Charts and headline numbers are generated by the pipeline into `outputs/` and
-summarised in [`memo.md`](memo.md).
+All validation checks pass. Full write-up with recommendations: [`memo.md`](memo.md).
+
+- **77% of users never view a product.** The two weakest steps are at the top of
+  the funnel (user → view item 22.7%, view item → add to cart 20.5%); checkout
+  steps convert 71–80%.
+- **+1 point at user → view item is worth about $3.2K per month**, the most of any
+  step whose rate is not distorted by the cart-tracking gap.
+- **Mobile is not the leak:** mobile checkout converts 49.1% vs desktop 46.9%, so
+  the "mobile matches desktop" opportunity is only about $200 per month.
+- **Retention is low:** 3.9% of new users return in week 1; 8.2% of buyers buy again
+  (median 8 days later).
+- **Tracking gap:** 34% of buyers have no `add_to_cart` event.
+
+![User funnel](outputs/charts/funnel_users.png)
+![Value of +1 point per step](outputs/charts/opportunity_step_lift.png)
+![Step conversion by device](outputs/charts/funnel_by_device.png)
+![Cohort retention](outputs/charts/cohort_retention.png)
+![Time to second purchase](outputs/charts/time_to_second_purchase.png)
+![Product interest vs conversion](outputs/charts/product_interest_vs_conversion.png)
+
+Interactive versions of each chart are in `outputs/charts/*.html`, and the
+underlying tables in `outputs/data/*.csv`.
