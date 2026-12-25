@@ -2,8 +2,15 @@
 -- 06_repeat_purchase.sql
 -- Time to second purchase.
 --
--- Method: rank each user's purchases with ROW_NUMBER(), then SELF-JOIN the
--- ranked table to itself (purchase #1 joined to purchase #2 for the same user).
+-- Unit = a PURCHASE SESSION, not a purchase event.
+--   On the first run, 234 of 547 "second purchases" sat in the same session as
+--   the first one (split or duplicated orders, minutes apart). That is not a
+--   customer coming back, so all purchase events in one session are merged into
+--   one purchase occasion (timestamp = first purchase event in that session).
+--   A "second purchase" therefore always happens in a later session.
+--
+-- Method: rank each user's purchase sessions with ROW_NUMBER(), then SELF-JOIN
+-- the ranked table to itself (occasion #1 joined to occasion #2, same user).
 --
 -- Caveat: the sample is only ~3 months long, so long gaps are cut off
 -- (right-censoring). Someone who bought for the first time in late January has
@@ -18,13 +25,18 @@
 
 -- ---- 1) Distribution of the gap between purchase #1 and purchase #2 --------
 CREATE OR REPLACE TABLE ecom_funnel.rpt_time_to_second_purchase AS
-WITH purchases AS (
+WITH purchase_sessions AS (
+  SELECT user_pseudo_id, session_id, MIN(event_ts) AS event_ts
+  FROM ecom_funnel.events_sessionized
+  WHERE event_name = 'purchase'
+  GROUP BY user_pseudo_id, session_id
+),
+purchases AS (
   SELECT
     user_pseudo_id,
     event_ts,
     ROW_NUMBER() OVER (PARTITION BY user_pseudo_id ORDER BY event_ts) AS purchase_no
-  FROM ecom_funnel.events_flat
-  WHERE event_name = 'purchase'
+  FROM purchase_sessions
 ),
 pairs AS (
   SELECT
@@ -68,13 +80,18 @@ ORDER BY bucket_order;
 
 -- ---- 2) Headline repeat-purchase numbers -----------------------------------
 CREATE OR REPLACE TABLE ecom_funnel.rpt_repeat_purchase_summary AS
-WITH purchases AS (
+WITH purchase_sessions AS (
+  SELECT user_pseudo_id, session_id, MIN(event_ts) AS event_ts
+  FROM ecom_funnel.events_sessionized
+  WHERE event_name = 'purchase'
+  GROUP BY user_pseudo_id, session_id
+),
+purchases AS (
   SELECT
     user_pseudo_id,
     event_ts,
     ROW_NUMBER() OVER (PARTITION BY user_pseudo_id ORDER BY event_ts) AS purchase_no
-  FROM ecom_funnel.events_flat
-  WHERE event_name = 'purchase'
+  FROM purchase_sessions
 ),
 joined AS (
   SELECT

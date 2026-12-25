@@ -34,7 +34,7 @@ WITH raw AS (
     user_pseudo_id,
 
     -- GA's own session identifiers live inside the nested event_params array.
-    -- We keep them only to validate our own sessionization (see 11_validation).
+    -- We keep them only to validate our own sessionization (see 99_validation_checks).
     (SELECT ep.value.int_value
        FROM UNNEST(event_params) AS ep
       WHERE ep.key = 'ga_session_id')                        AS ga_session_id,
