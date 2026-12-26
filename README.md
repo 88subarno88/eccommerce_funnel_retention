@@ -4,7 +4,11 @@
 > and what is the biggest revenue opportunity to fix first?
 
 An end-to-end analysis of real GA4 event data in **BigQuery SQL**, with **Python
-(pandas, plotly)** for charts and **Looker Studio** for a shareable dashboard.
+(pandas, plotly)** for charts and **Data Studio** for a shareable dashboard.
+
+**Live dashboard:** [E-commerce Funnel & Retention Report](https://datastudio.google.com/reporting/9de42c25-7e45-4531-a665-2068f97aed07)
+(4 pages: funnel with segment filters, cohort retention heatmap, product
+watch-list, opportunity sizing).
 
 ## Data
 
@@ -28,8 +32,9 @@ event-level GA4 export from the Google Merchandise Store, 2020-11-01 to
 | 09 | [`sql/09_opportunity_by_step.sql`](sql/09_opportunity_by_step.sql) | Same mobile-vs-desktop test for every funnel step |
 | 10 | [`sql/10_session_timeout_sensitivity.sql`](sql/10_session_timeout_sensitivity.sql) | How much the 30-minute definition matters |
 | 11 | [`sql/11_opportunity_step_lift.sql`](sql/11_opportunity_step_lift.sql) | $ per month of +1 percentage point at each funnel step |
+| 12 | [`sql/12_dashboard_funnel_long.sql`](sql/12_dashboard_funnel_long.sql) | Session and user funnels stacked in long format (one row per step) for the dashboard |
 | 99 | [`sql/99_validation_checks.sql`](sql/99_validation_checks.sql) | Reconciliation and sanity checks (PASS / FAIL / INFO) |
-| | [`python/run_pipeline.py`](python/run_pipeline.py) | Runs 01-11 in BigQuery and exports the report tables to CSV |
+| | [`python/run_pipeline.py`](python/run_pipeline.py) | Runs 01-12 in BigQuery and exports the report tables to CSV |
 | | [`python/make_charts.py`](python/make_charts.py) | Builds the plotly charts from those CSVs |
 | | [`memo.md`](memo.md) | Findings and recommendations with $ sizing |
 
@@ -89,7 +94,7 @@ self-join.
 
 1. Open the [BigQuery sandbox](https://cloud.google.com/bigquery/docs/sandbox)
    and note your project id.
-2. Either paste the files in `sql/` into the console **in filename order (01 → 11, then 99)**, or
+2. Either paste the files in `sql/` into the console **in filename order (01 → 12, then 99)**, or
    run them from Python:
 
    ```bash
@@ -103,13 +108,16 @@ self-join.
    The pipeline creates a dataset called `ecom_funnel` (US location) in your
    project, prints the validation checks, and stops with an error if any check
    fails. CSVs land in `outputs/data/` and charts in `outputs/charts/`.
-3. **Dashboard**: in [Looker Studio](https://lookerstudio.google.com), add
-   BigQuery data sources from `ecom_funnel` for `rpt_funnel`,
-   `rpt_cohort_retention`, `rpt_product_performance` and the other `rpt_*`
-   tables. Use `dimension` / `segment` in `rpt_funnel` as the segment filter.
+3. **Dashboard**: in [Data Studio](https://datastudio.google.com), add
+   BigQuery data sources from `ecom_funnel` for `rpt_funnel_long`,
+   `rpt_cohort_retention`, `rpt_product_performance`,
+   `rpt_opportunity_step_lift` and `rpt_opportunity_mobile_checkout`. In
+   `rpt_funnel_long`, use `funnel_level`, `dimension` and `segment` as filter
+   controls and `step_name` / `entities` for the funnel chart.
 
 Tables created in the sandbox expire after 60 days by default; rerun the
-pipeline to rebuild them.
+pipeline to rebuild them (the live dashboard reads these tables, so it needs
+the same rerun).
 
 ## Results
 
